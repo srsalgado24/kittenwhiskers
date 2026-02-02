@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Kittenwhiskers 💖</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        body {
+            background-color: #fff0f3;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .card {
+            background: white;
+            padding: 2rem;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(255, 77, 109, 0.15);
+            text-align: center;
+            max-width: 400px;
+            width: 85%;
+            border: 2px solid #ffccd5;
+            position: relative;
+            z-index: 10; /* Keeps card above balloons */
+        }
+
+        h1 { color: #ff4d6d; font-size: 1.8rem; line-height: 1.3; margin: 15px 0; }
+        
+        #media-display { 
+            height: 140px; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .emoji-display { font-size: 55px; }
+
+        .btn-container {
+            margin-top: 25px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            height: 50px; 
+        }
+
+        button {
+            padding: 12px 28px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+        }
+
+        #yesBtn { background-color: #ff4d6d; color: white; }
+        #noBtn { background-color: #ffb3c1; color: white; position: relative; z-index: 999; }
+
+        /* Balloon Styling */
+        .balloon {
+            position: absolute;
+            bottom: -100px;
+            font-size: 30px;
+            user-select: none;
+            animation: floatUp 6s linear forwards;
+            z-index: 5;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-120vh) rotate(20deg); opacity: 0; }
+        }
+
+        /* Envelope & Letter */
+        #envelope-container { display: none; cursor: pointer; margin-top: 20px; transition: transform 0.3s; }
+        #envelope-container:hover { transform: scale(1.1); }
+        .envelope-emoji { font-size: 70px; }
+
+        #letter {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            background: #fffafa;
+            border: 1px dashed #ff4d6d;
+            border-radius: 10px;
+            color: #c9184a;
+            font-family: 'Georgia', serif;
+            line-height: 1.6;
+            text-align: left;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .celebration-gif { max-height: 100%; border-radius: 15px; }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div id="media-display">
+            <div class="emoji-display" id="mainEmoji">🥹👉🏼👈🏼</div>
+        </div>
+        
+        <h1 id="question">Will you be my Valentine <br>Kittenwhiskers? </h1>
+        
+        <div class="btn-container" id="button-box">
+            <button id="yesBtn" onclick="celebrate()">Yes!</button>
+            <button id="noBtn" onmouseover="runAway()">No</button>
+        </div>
+
+        <div id="envelope-container" onclick="openLetter()">
+            <div class="envelope-emoji">✉️</div>
+            <p style="color: #ff4d6d; font-size: 0.8rem; font-weight: bold;">(Click to open your letter)</p>
+        </div>
+
+        <div id="letter">
+            <strong>Dearest Kittenwhiskers,</strong><br><br>
+            I’ve been excited to ask you this for a while now... you’re truly the best, Sensei! 💖<br><br>
+            I really hope I was able to put a smile on your face and I hope you have the most amazing Valentine's Day. I can't wait to see you next week mamas😌😚 Send me pcitures of you holding your bouquet please?😅
+                 
+          
+         ~Grasshoppa~
+        </div>
+    </div>
+
+    <script>
+        let noCount = 0;
+        const phrases = ["No", "Are you sure?", "Kittenwhiskers please?", "Don't do this :(", "I'm gonna cry...", "No seas mala :/", "Currently Crying..."];
+
+        function runAway() {
+            const btn = document.getElementById('noBtn');
+            const emoji = document.getElementById('mainEmoji');
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+            btn.style.position = 'fixed';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+            noCount++;
+            if (noCount < phrases.length) {
+                btn.innerText = phrases[noCount];
+                emoji.innerText = "😢";
+            } else { emoji.innerText = "😭"; }
+        }
+
+        function releaseBalloons() {
+            const colors = ['🤍', '❤️', '💖', '💗'];
+            const balloonCount = 150;
+
+            for (let i = 0; i < balloonCount; i++) {
+                const balloon = document.createElement('div');
+                balloon.className = 'balloon';
+                balloon.innerText = colors[Math.floor(Math.random() * colors.length)];
+                
+                // Randomize horizontal position and animation delay
+                balloon.style.left = Math.random() * 100 + 'vw';
+                balloon.style.animationDelay = Math.random() * 2 + 's';
+                balloon.style.fontSize = (Math.random() * 20 + 20) + 'px';
+
+                document.body.appendChild(balloon);
+
+                // Remove balloon from DOM after animation finishes
+                setTimeout(() => { balloon.remove(); }, 8000);
+            }
+        }
+
+        function celebrate() {
+            document.getElementById('button-box').style.display = 'none';
+            document.getElementById('envelope-container').style.display = 'block';
+
+            const mediaDisplay = document.getElementById('media-display');
+            mediaDisplay.innerHTML = `<img class="celebration-gif" src="https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExcW8yczZqajhwNXdkOHZhMjc5a3JqMjZtYXozejEyc21rYWRlaXI4MyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/NxC8VtyxqhMtpLoEEN/giphy.gif">`;
+
+            document.getElementById('question').innerHTML = "I knew you'd say yes, <br>Sensei!";
+
+            // Trigger Balloons
+            releaseBalloons();
+
+            // Trigger Confetti
+            const end = Date.now() + (5 * 1000);
+            (function frame() {
+              confetti({ particleCount: 3, angle: 60, spread: 55, origin: { x: 0 }, colors: ['#ff4d6d', '#ffffff'] });
+              confetti({ particleCount: 3, angle: 120, spread: 55, origin: { x: 1 }, colors: ['#ff4d6d', '#ffffff'] });
+              if (Date.now() < end) requestAnimationFrame(frame);
+            }());
+        }
+
+        function openLetter() {
+            document.getElementById('envelope-container').style.display = 'none';
+            document.getElementById('letter').style.display = 'block';
+            confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 }, colors: ['#ff4d6d', '#ffccd5'] });
+        }
+    </script>
+</body>
+</html>
